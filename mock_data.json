@@ -1,0 +1,83 @@
+{
+  "patients": [
+    {"iin": "850115300001", "full_name": "Ахметов Азамат Ахметович", "phone": "+7 701 111 22 33"},
+    {"iin": "920520400002", "full_name": "Оспанова Айгерим Сериковна", "phone": "+7 702 222 33 44"},
+    {"iin": "780303500003", "full_name": "Нурланов Берик Маратович", "phone": "+7 703 333 44 55"},
+    {"iin": "950815600004", "full_name": "Касымова Дина Ерланқызы", "phone": "+7 705 444 55 66"},
+    {"iin": "000101700005", "full_name": "Жаксыбеков Алибек Сейткалиұлы", "phone": "+7 707 555 66 77"}
+  ],
+  "doctors": [
+    {
+      "username": "doc_terapevt",
+      "password": "docpassword123",
+      "first_name": "Алия",
+      "last_name": "Смагулова",
+      "specialty": "Терапевт"
+    },
+    {
+      "username": "doc_kardiolog",
+      "password": "docpassword123",
+      "first_name": "Санжар",
+      "last_name": "Bekov",
+      "specialty": "Кардиолог"
+    },
+    {
+      "username": "doc_nevropatolog",
+      "password": "docpassword123",
+      "first_name": "Гульнара",
+      "last_name": "Исаева",
+      "specialty": "Невропатолог"
+    }
+  ],
+  "appointments": [
+    {
+      "patient_iin": "850115300001",
+      "doctor_username": "doc_terapevt",
+      "date_time": "2026-04-23T09:00:00Z",
+      "status": "completed",
+      "notes": "Первичный осмотр. Жалобы на кашель и температуру."
+    },
+    {
+      "patient_iin": "920520400002",
+      "doctor_username": "doc_kardiolog",
+      "date_time": "2026-04-24T10:30:00Z",
+      "status": "completed",
+      "notes": "Боли в груди. ЭКГ в норме."
+    },
+    {
+      "patient_iin": "780303500003",
+      "doctor_username": "doc_terapevt",
+      "date_time": "2026-04-25T11:00:00Z",
+      "status": "pending",
+      "notes": "Плановый осмотр."
+    },
+    {
+      "patient_iin": "950815600004",
+      "doctor_username": "doc_nevropatolog",
+      "date_time": "2026-04-26T14:00:00Z",
+      "status": "pending",
+      "notes": "Головные боли, головокружение."
+    },
+    {
+      "patient_iin": "000101700005",
+      "doctor_username": "doc_kardiolog",
+      "date_time": "2026-04-27T09:30:00Z",
+      "status": "cancelled",
+      "notes": "Пациент отменил."
+    },
+    {
+      "patient_iin": "850115300001",
+      "doctor_username": "doc_nevropatolog",
+      "date_time": "2026-04-28T15:00:00Z",
+      "status": "completed",
+      "notes": "Повторный осмотр."
+    },
+    {
+      "patient_iin": "920520400002",
+      "doctor_username": "doc_terapevt",
+      "date_time": "2026-04-29T10:00:00Z",
+      "status": "pending",
+      "notes": "Контрольный прием."
+    }
+  ]
+}

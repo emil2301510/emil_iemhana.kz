@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4 class="mb-4 fw-bold"><i class="fa-solid fa-chart-line me-2 text-primary"></i>Дашборд</h4>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card text-white bg-primary h-100 shadow-sm">
+            <div class="card-body d-flex align-items-center">
+                <div class="me-3"><i class="fa-solid fa-users fa-3x"></i></div>
+                <div>
+                    <h5 class="card-title mb-0">Всего пациентов</h5>
+                    <h2 class="display-6 fw-bold mb-0">{{ total_patients }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card text-white bg-warning h-100 shadow-sm">
+            <div class="card-body d-flex align-items-center">
+                <div class="me-3"><i class="fa-regular fa-clock fa-3x"></i></div>
+                <div>
+                    <h5 class="card-title mb-0">Ожидают приема</h5>
+                    <h2 class="display-6 fw-bold mb-0">{{ pending_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card text-white bg-success h-100 shadow-sm">
+            <div class="card-body d-flex align-items-center">
+                <div class="me-3"><i class="fa-solid fa-calendar-plus fa-3x"></i></div>
+                <div>
+                    <h5 class="card-title mb-0">Новая запись</h5>
+                    <a href="{% url 'emhana:appointment_create' %}" class="btn btn-light btn-sm mt-1">
+                        Добавить
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fa-solid fa-chart-line me-2 text-primary"></i>Динамика приемов за 7 дней</h5>
+    </div>
+    <div class="card-body">
+        {% if dates_json == "[]" %}
+            <div class="text-center text-muted py-5">
+                <i class="fa-solid fa-chart-simple fa-3x mb-3"></i>
+                <p>Нет данных за последние 7 дней. Импортируйте данные из JSON.</p>
+            </div>
+        {% else %}
+            <canvas id="appointmentsChart" height="100"></canvas>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const canvas = document.getElementById('appointmentsChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ dates_json|safe }},
+                datasets: [{
+                    label: 'Количество приемов',
+                    data: {{ counts_json|safe }},
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#0d6efd',
+                    pointRadius: 5,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

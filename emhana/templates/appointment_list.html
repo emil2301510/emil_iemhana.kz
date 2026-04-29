@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="fa-solid fa-calendar-check me-2 text-primary"></i>Список записей</h4>
+    <a href="{% url 'emhana:appointment_create' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus me-1"></i> Новая запись
+    </a>
+</div>
+
+<!-- Фильтры -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Статус</label>
+                <select name="status" class="form-select">
+                    <option value="">Все статусы</option>
+                    <option value="pending" {% if request.GET.status == 'pending' %}selected{% endif %}>Ожидает</option>
+                    <option value="completed" {% if request.GET.status == 'completed' %}selected{% endif %}>Завершен</option>
+                    <option value="cancelled" {% if request.GET.status == 'cancelled' %}selected{% endif %}>Отменен</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Врач</label>
+                <select name="doctor_id" class="form-select">
+                    <option value="">Все врачи</option>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}" {% if request.GET.doctor_id == doctor.id|stringformat:"s" %}selected{% endif %}>
+                            {{ doctor.user.get_full_name }} ({{ doctor.specialty }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-outline-primary me-2">
+                    <i class="fa-solid fa-filter me-1"></i>Фильтровать
+                </button>
+                <a href="{% url 'emhana:appointment_list' %}" class="btn btn-outline-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Таблица -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Пациент (ИИН)</th>
+                    <th>Врач</th>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Заметки</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        <strong>{{ appt.patient.full_name }}</strong><br>
+                        <small class="text-muted">{{ appt.patient.iin }}</small>
+                    </td>
+                    <td>
+                        {{ appt.doctor.user.get_full_name }}<br>
+                        <small class="text-muted">{{ appt.doctor.specialty }}</small>
+                    </td>
+                    <td>{{ appt.date_time|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        {% if appt.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">Ожидает</span>
+                        {% elif appt.status == 'completed' %}
+                            <span class="badge bg-success">Завершен</span>
+                        {% else %}
+                            <span class="badge bg-danger">Отменен</span>
+                        {% endif %}
+                    </td>
+                    <td><small>{{ appt.notes|default:"—" }}</small></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                        <i class="fa-solid fa-inbox fa-2x mb-2 d-block"></i>
+                        Записей не найдено
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
